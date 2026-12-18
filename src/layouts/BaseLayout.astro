@@ -19,7 +19,7 @@ const url=new URL(Astro.url.pathname,Astro.site);
   <link rel="icon" href="/ridge.svg"/>
 </head>
 <body id="top">
-  <header>
+  <header class:list={{overlay:home}}>
     <a class="brand" href="/" aria-label="MountainMouth Inc. ホーム"><img src="/ridge.svg" alt="" width="48" height="32"/>MountainMouth Inc.</a>
     <nav><a href="/#philosophy">Philosophy</a><a href="/#company">Company</a></nav>
   </header>
@@ -29,17 +29,18 @@ const url=new URL(Astro.url.pathname,Astro.site);
 </html>
 <style is:global>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f6ed;color:#103533;font:16px/1.85 Arial,"Noto Sans JP",sans-serif}
+body{margin:0;background:#fff;color:#151515;font:16px/1.85 Arial,"Noto Sans JP",sans-serif}
 header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between}
-header,footer{margin:0 5%;padding:25px 0;font-size:14px}
-header{border-bottom:1px solid #10353333}
+header,footer{margin:0 5%;padding:clamp(10px,2.5svh,25px) 0;font-size:14px}
+header.overlay{position:absolute;inset:0 0 auto;z-index:2}
+header{border-bottom:1px solid #15151533}
 nav{gap:3vw}
 .brand{gap:12px;font:bold 18px Georgia,serif;letter-spacing:-.04em}
 a{color:inherit;text-decoration:none}
-a:hover,a:focus-visible{color:#b6431f;text-decoration:underline;text-underline-offset:6px}
+a:hover,a:focus-visible{color:#333;text-decoration:underline;text-underline-offset:6px}
 .inner{width:min(90%,760px);margin:12vh auto;min-height:55vh}
 .inner a{text-decoration:underline}
-footer{border-top:1px solid #10353333;font-size:12px}
+footer{border-top:1px solid #15151533;font-size:12px}
 @media(max-width:600px){.brand{font-size:0;gap:0}header{padding:15px 0}nav{gap:20px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
