@@ -1,0 +1,49 @@
+---
+/* Seeded midpoint displacement keeps the skyline stable across builds. */
+let seed = 413;
+function random() {
+  seed = seed * 16807 % 2147483647;
+  return seed / 2147483647;
+}
+function ridge(anchors: number[], height: number) {
+  const points: number[] = [];
+  function divide(a: number, b: number, h: number, depth: number) {
+    if (!depth) return void points.push(Math.round(a));
+    const mid = (a + b)/2 + (random() - .5)*h;
+    divide(a, mid, h*.62, depth-1);
+    divide(mid, b, h*.62, depth-1);
+  }
+  anchors.slice(1).forEach((b,i) => divide(anchors[i], b, height, 7));
+  return points;
+}
+const layers = [
+  [180,205,155,194,125,176,115,160,95,141,84,145,100,170,139,110,70],
+  [210,182,109,154,200,162,222,191,180,130,176,130,60,116,145,105,130],
+  [118,146,192,160,196,223,260,237,225,197,172,189,153,158,116,94,47],
+  [157,186,207,235,253,280,275,311,288,270,247,227,195,145,177,134,117],
+  [220,235,241,286,318,335,342,316,303,291,271,282,255,230,218,196,168],
+  [246,267,282,319,330,349,376,388,363,355,325,305,300,281,250,231,210],
+  [290,297,333,343,364,376,395,409,401,383,374,351,334,307,288,268,235]
+].map((a,i) => {
+  const points = ridge(a, i<3 ? 48 : 22);
+  let d = 'M0 430';
+  points.forEach((y,x) => {
+    const tree = i>=4 && random()<.55 ? Math.floor(random()**3 * (i-3)*9) : 0;
+    d += 'L'+x+' '+(y-tree);
+  });
+  return d+'H2048V430Z';
+});
+---
+<svg viewBox="0 0 2048 425" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/></filter>
+    {['#c4c9b9','#a4b4a9','#7f9c94','#567e77','#365f5b','#1d4947','#103533'].map((color,i)=>
+      <linearGradient id={'mist'+i} x2="0%" y2="100%">
+        <stop stop-color={color} offset=".18"/>
+        <stop stop-color={i===6?color:'#f8f2dc'} stop-opacity={i===6?'1':i<5?'.88':'.46'} offset={i<5?'.78':'1'}/>
+      </linearGradient>)}
+  </defs>
+  {layers.map((d,i)=><path d={d} fill={'url(#mist'+i+')'}/>)}
+  <clipPath id="skyline"><path d={layers[0]}/><path d={layers[2]}/></clipPath><rect clip-path="url(#skyline)" width="100%" height="100%" filter="url(#paper)" opacity=".23" style="mix-blend-mode:multiply"/>
+</svg>
+<style>svg{display:block;width:100%;height:100%}</style>

@@ -1,28 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import { getCollection } from 'astro:content';
-
-const posts = (await getCollection('posts'))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+import Range from '../components/Range.astro';
 ---
-
-<BaseLayout title="MountainMouth Inc">
-  <div class="index-content framed">
-    <h1 id="hello-there">Hello World</h1>
-    <p>We are Dev & Investment Companey</p>
-    <p>
-      “Talk is cheap. Show me the code.”
-    </p>
-    <p>
-      <a href="https://x.com/halfin/status/1110302988?s=20">
-        <img src="https://i.gyazo.com/d445552beee8a91feb19c9ad91d17214.jpg" alt="The Big Short" />
-      </a>
-    </p>
+<BaseLayout title="MountainMouth Inc.">
+  <div class="vista">
+    <p class="label">Private Investment Company</p>
+    <h1>MountainMouth<span> Inc.</span></h1>
+    <p class="motto">Nullius in verba.</p>
+    <div class="sun"></div>
+    <div class="range"><Range/></div>
+    <a href="#philosophy" aria-label="企業理念へ">↓</a>
   </div>
-  
-  <div class="posts">
-    {posts.map((post) => <PostCard post={post} />)}
-  </div>
+  <section id="philosophy">
+    <h2>Philosophy</h2>
+    <div><h3>自分の目で確かめる。</h3>
+      <p>「誰の言葉も鵜呑みにしない」。王立協会の標語、<i lang="la">Nullius in verba</i> を、私たちは投資の出発点にしています。</p>
+      <p>ソフトウェア開発では、仮説を立て、コードを書き、結果を確かめます。投資でも同じように、判断の根拠を記録し、時間をかけて検証します。</p>
+    </div>
+  </section>
+  <section id="company">
+    <h2>Company</h2>
+    <dl>
+      <dt>社名</dt><dd>MountainMouth Inc.</dd>
+      <dt>事業内容</dt><dd>自己資産の管理・長期投資</dd>
+      <dt>沿革</dt><dd>ソフトウェアの受託開発を経て、現在は自社の資産管理を中心に活動しています。</dd>
+    </dl>
+  </section>
 </BaseLayout>
+<style>
+.vista{text-align:center;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#f8f6ed 35%,#f7ebce);padding:clamp(66px,10vh,130px) 0 0}
+.label{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0}
+h1,.motto,h2,h3{font-family:"Times New Roman","Noto Serif CJK JP",serif;font-weight:400}
+h1{font-size:min(10.8vw,190px);line-height:1;letter-spacing:-.075em;margin:24px 0 18px}
+h1 span{font-style:italic;font-size:.63em;letter-spacing:-.065em}
+.motto{font-size:clamp(21px,2vw,40px);font-style:italic;margin:0}
+.sun{width:clamp(90px,10vw,180px);aspect-ratio:1;background:#da603c;border-radius:50%;margin:5vh auto 0}
+.range{height:clamp(280px,29vw,650px);margin-top:clamp(-145px,-8vw,-70px);position:relative}
+.vista a{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:46px;height:46px;border:1px solid;border-radius:50%;color:white;font-size:21px;background:#103533cc;text-decoration:none}
+.vista a:hover{background:#103533}
+section{width:min(88%,1150px);margin:auto;display:grid;grid-template-columns:40% 1fr;padding:clamp(65px,9vw,150px) 0;gap:2em}
+section+section{border-top:1px solid #10353340}
+h2,h3,dl,dd{margin:0}
+h2{font-size:clamp(42px,5vw,76px);line-height:1;letter-spacing:-.06em}
+h3{font-size:clamp(25px,2.4vw,42px)}
+p,dd{line-height:2.15}
+dl{display:grid;grid-template-columns:6em 1fr;row-gap:25px}
+dt{font-size:14px;color:#526864}
+@media(max-width:730px){section{display:block}h2{margin-bottom:40px}.range{width:175%;margin-left:-37.5%}.vista{padding-top:90px}h1{font-size:12vw}.label{font-size:9px}dl{grid-template-columns:5em 1fr}}
+</style>
