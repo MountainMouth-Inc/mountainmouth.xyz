@@ -1,28 +1,100 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('posts'))
-  .filter(post => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-
-<BaseLayout title="MountainMouth Inc">
-  <div class="index-content framed">
-    <h1 id="hello-there">Hello World</h1>
-    <p>We are Dev & Investment Companey</p>
-    <p>
-      “Talk is cheap. Show me the code.”
-    </p>
-    <p>
-      <a href="https://x.com/halfin/status/1110302988?s=20">
-        <img src="https://i.gyazo.com/d445552beee8a91feb19c9ad91d17214.jpg" alt="The Big Short" />
-      </a>
-    </p>
+<BaseLayout title="MountainMouth Inc." image="/fuji.webp">
+  <div class="vista">
+    <img class="fuji" src="/fuji.webp" width="2048" height="1152" fetchpriority="high" alt="雪を頂く富士山"/>
+    <div class="title">
+    <p class="label">Private Investment Company</p>
+    <h1>MountainMouth<span> Inc.</span></h1>
+    <p class="motto">Nullius in verba.</p>
+    </div>
+    <a href="#philosophy" aria-label="企業理念へ">↓</a>
   </div>
-  
-  <div class="posts">
-    {posts.map((post) => <PostCard post={post} />)}
-  </div>
+  <section id="philosophy">
+    <h2>Philosophy</h2>
+    <div><h3>自分の目で確かめる。</h3>
+      <p>「誰の言葉も鵜呑みにしない」。王立協会の標語、<i lang="la">Nullius in verba</i> を、私たちは投資の出発点にしています。</p>
+      <p>ソフトウェア開発では、仮説を立て、コードを書き、結果を確かめます。投資でも同じように、判断の根拠を記録し、時間をかけて検証します。</p>
+    </div>
+  </section>
+  <section id="company">
+    <h2>Company</h2>
+    <dl>
+      <dt>社名</dt><dd>MountainMouth Inc.</dd>
+      <dt>事業内容</dt><dd>自己資産の管理・長期投資</dd>
+      <dt>沿革</dt><dd>ソフトウェアの受託開発を経て、現在は自社の資産管理を中心に活動しています。</dd>
+    </dl>
+  </section>
 </BaseLayout>
+<style>
+
+.vista {
+  position:relative;
+  height:100vh;
+  height:100svh;
+  min-height:480px;
+  overflow:hidden;
+  text-align:center;
+  background:#d9d9d9;
+}
+.fuji {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:52% 27%;
+  transform-origin:52% 42%;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fuji {animation: approach 24s ease-out both}
+  @keyframes approach {to {transform:scale(1.045)}}
+}
+.title {
+  position:absolute;
+  top:24%;
+  width:100%;
+  transform:translateY(-50%);
+}
+.label {font:clamp(9px,1.25svh,13px) Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0}
+h1,.motto,h2,h3{font-family:"Times New Roman","Noto Serif CJK JP",serif;font-weight:400}
+h1 {font-size:min(10.6vw,14svh);line-height:1;letter-spacing:-.072em;margin:1.6svh 0}
+h1 span {font-style:italic;font-size:.63em;letter-spacing:-.065em}
+.motto {font-size:clamp(18px,2.9svh,38px);font-style:italic;margin:0;line-height:1.18}
+.vista a {
+  position:absolute;
+  bottom:5%;
+  left:50%;
+  transform:translateX(-50%);
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border:1px solid #ffffffaa;
+  border-radius:50%;
+  color:white;
+  font-size:21px;
+  text-decoration:none;
+}
+.vista a:hover {background:#fff;color:#111}
+@media(max-width:730px) {
+  h1{font-size:12vw}
+  .motto{font-size:19px}
+}
+@media(max-height:610px) {
+  .title{top:27%}
+  h1{font-size:min(12vw,10svh);margin:6px 0}
+  .label{font-size:9px}
+}
+section{width:min(88%,1150px);margin:auto;display:grid;grid-template-columns:40% 1fr;padding:clamp(65px,9vw,150px) 0;gap:2em}
+section+section{border-top:1px solid #15151540}
+h2,h3,dl,dd{margin:0}
+h2{font-size:clamp(42px,5vw,76px);line-height:1;letter-spacing:-.06em}
+h3{font-size:clamp(25px,2.4vw,42px)}
+p,dd{line-height:2.15}
+dl{display:grid;grid-template-columns:6em 1fr;row-gap:25px}
+dt{font-size:14px;color:#555}
+@media(max-width:730px){section{display:block}h2{margin-bottom:40px}dl{grid-template-columns:5em 1fr}}
+</style>

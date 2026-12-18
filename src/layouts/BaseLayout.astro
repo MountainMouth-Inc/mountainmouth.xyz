@@ -1,171 +1,46 @@
 ---
-export interface Props {
-  title: string;
-  description?: string;
-  image?: string;
-}
-
-const { title, description = 'MountainMouth Inc.', image } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+export interface Props { title: string; description?: string; image?: string }
+const {title,description='MountainMouth Inc. は、自己資産の管理と長期投資を行う会社です。',image}=Astro.props;
+const home=Astro.url.pathname==='/';
+const url=new URL(Astro.url.pathname,Astro.site);
 ---
-
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <link rel="alternate icon" type="image/x-icon" href={`${base}favicon.ico`} />
-    <meta name="generator" content={Astro.generator} />
-    
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
-    {image && <meta property="og:image" content={new URL(image, Astro.url)} />}
-    
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    {image && <meta name="twitter:image" content={new URL(image, Astro.url)} />}
-    
-    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
-    <link rel="alternate" type="application/rss+xml" title="RSS" href={`${base}rss.xml`} />
-  </head>
-  <body>
-    <div class="container center">
-      <header class="header">
-        <div class="header__inner">
-          <div class="header__logo">
-            <a href={base}>
-              <div class="logo">
-                MountainMouth Inc.
-              </div>
-            </a>
-          </div>
-          <ul class="menu menu--mobile">
-            <li class="menu__trigger">Menu ▾</li>
-            <li>
-              <ul class="menu__dropdown">
-                <li><a href={`${base}about/`}>About Us</a></li>
-                <li><a href={`${base}posts/business/`}>Business</a></li>
-                <li><a href={`${base}posts/member/`}>Member</a></li>
-                <li><a href={`${base}posts/recruit/`}>Recruit</a></li>
-                <li><a href={`${base}posts/`}>Posts</a></li>
-                <li><a href={`${base}tags/`}>Tags</a></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-        
-        <nav class="navigation-menu">
-          <ul class="navigation-menu__inner menu--desktop">
-            <li><a href={`${base}about/`}>About Us</a></li>
-            <li><a href={`${base}posts/business/`}>Business</a></li>
-            <li><a href={`${base}posts/member/`}>Member</a></li>
-            <li><a href={`${base}posts/recruit/`}>Recruit</a></li>
-            <li>
-              <ul class="menu">
-                <li class="menu__trigger">Show more ▾</li>
-                <li>
-                  <ul class="menu__dropdown">
-                    <li><a href={`${base}posts/`}>Posts</a></li>
-                    <li><a href={`${base}tags/`}>Tags</a></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
-      </header>
-      
-      <main class="content">
-        <slot />
-      </main>
-      
-      <footer class="footer">
-        <div class="footer__inner">
-          <div class="copyright">
-            <span>© 2025 <a href="https://en.wikipedia.org/wiki/Nullius_in_verba">Nullius in verba</a></span>
-            <span class="separator">::</span>
-            <span>motto of the Royal Society.</span>
-          </div>
-        </div>
-      </footer>
-    </div>
-    
-    <script>
-      // Menu functionality
-      (() => {
-        const container = document.querySelector(".container");
-        const menus = document.querySelectorAll(".menu");
-        
-        // Close menus when clicking outside
-        document.body.addEventListener("click", () => {
-          menus.forEach(menu => {
-            if (menu.classList.contains("open")) {
-              menu.classList.remove("open");
-            }
-          });
-        });
-        
-        // Close menus on window resize
-        window.addEventListener("resize", () => {
-          menus.forEach(menu => {
-            menu.classList.remove("open");
-          });
-        });
-        
-        // Menu trigger functionality
-        menus.forEach(menu => {
-          const trigger = menu.querySelector(".menu__trigger");
-          const dropdown = menu.querySelector<HTMLElement>(".menu__dropdown");
-          
-          if (trigger && dropdown) {
-            trigger.addEventListener("click", event => {
-              event.stopPropagation();
-              
-              if (menu.classList.contains("open")) {
-                menu.classList.remove("open");
-              } else {
-                // Close other menus
-                menus.forEach(m => m.classList.remove("open"));
-                menu.classList.add("open");
-              }
-              
-              // Adjust dropdown position if it goes outside container
-              if (container && dropdown.getBoundingClientRect().right > container.getBoundingClientRect().right) {
-                dropdown.style.left = "auto";
-                dropdown.style.right = "0";
-              }
-            });
-            
-            dropdown.addEventListener("click", e => e.stopPropagation());
-          }
-        });
-      })();
-    </script>
-  </body>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={url}/>
+  {image && <meta property="og:image" content={new URL(image,Astro.site)}/>}
+  <link rel="canonical" href={url}/>
+  <link rel="icon" href="/ridge.svg"/>
+</head>
+<body id="top">
+  <header class:list={{overlay:home}}>
+    <a class="brand" href="/" aria-label="MountainMouth Inc. ホーム"><img src="/ridge.svg" alt="" width="48" height="32"/>MountainMouth Inc.</a>
+    <nav><a href="/#philosophy">Philosophy</a><a href="/#company">Company</a></nav>
+  </header>
+  <main class:list={{inner:!home}}><slot/></main>
+  <footer><span>© {new Date().getFullYear()} MountainMouth Inc.</span><a href="#top">Back to top ↑</a></footer>
+</body>
 </html>
-
 <style is:global>
-  /* Import all CSS files in the correct order */
-  @import "../styles/terminal.css";
-  @import "../styles/fonts.css";
-  @import "../styles/main.css";
-  @import "../styles/header.css";
-  @import "../styles/menu.css";
-  @import "../styles/footer.css";
-  @import "../styles/buttons.css";
-  @import "../styles/post.css";
-  @import "../styles/pagination.css";
-  @import "../styles/code.css";
-  @import "../styles/syntax.css";
-  @import "../styles/gist.css";
-  @import "../styles/terms.css";
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#151515;font:16px/1.85 Arial,"Noto Sans JP",sans-serif}
+header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between}
+header,footer{margin:0 5%;padding:clamp(10px,2.5svh,25px) 0;font-size:14px}
+header.overlay{position:absolute;inset:0 0 auto;z-index:2}
+header{border-bottom:1px solid #15151533}
+nav{gap:3vw}
+.brand{gap:12px;font:bold 18px Georgia,serif;letter-spacing:-.04em}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:#333;text-decoration:underline;text-underline-offset:6px}
+.inner{width:min(90%,760px);margin:12vh auto;min-height:55vh}
+.inner a{text-decoration:underline}
+footer{border-top:1px solid #15151533;font-size:12px}
+@media(max-width:600px){.brand{font-size:0;gap:0}header{padding:15px 0}nav{gap:20px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
