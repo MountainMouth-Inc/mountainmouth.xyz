@@ -9,6 +9,7 @@ const url=new URL(Astro.url.pathname,Astro.site);
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#f6f4ee"/>
   <title>{title}</title>
   <meta name="description" content={description}/>
   <meta property="og:title" content={title}/>
@@ -19,28 +20,122 @@ const url=new URL(Astro.url.pathname,Astro.site);
   <link rel="icon" href="/ridge.svg"/>
 </head>
 <body id="top">
-  <header class:list={{overlay:home}}>
-    <a class="brand" href="/" aria-label="MountainMouth Inc. ホーム"><img src="/ridge.svg" alt="" width="48" height="32"/>MountainMouth Inc.</a>
-    <nav><a href="/#philosophy">Philosophy</a><a href="/#company">Company</a></nav>
+  <header class="site-header page-width">
+    <a class="brand" href="/" aria-label="MountainMouth Inc. ホーム"><img src="/ridge.svg" alt="" width="42" height="27"/><span>MountainMouth Inc.</span></a>
+    <nav aria-label="メインナビゲーション"><a href="/#philosophy">Philosophy</a><a href="/#company">Company</a></nav>
   </header>
   <main class:list={{inner:!home}}><slot/></main>
-  <footer><span>© {new Date().getFullYear()} MountainMouth Inc.</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer page-width">
+    <span>© {new Date().getFullYear()} MountainMouth Inc.</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
 </body>
 </html>
+
 <style is:global>
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#151515;font:16px/1.85 Arial,"Noto Sans JP",sans-serif}
-header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between}
-header,footer{margin:0 5%;padding:clamp(10px,2.5svh,25px) 0;font-size:14px}
-header.overlay{position:absolute;inset:0 0 auto;z-index:2}
-header{border-bottom:1px solid #15151533}
-nav{gap:3vw}
-.brand{gap:12px;font:bold 18px Georgia,serif;letter-spacing:-.04em}
-a{color:inherit;text-decoration:none}
-a:hover,a:focus-visible{color:#333;text-decoration:underline;text-underline-offset:6px}
-.inner{width:min(90%,760px);margin:12vh auto;min-height:55vh}
-.inner a{text-decoration:underline}
-footer{border-top:1px solid #15151533;font-size:12px}
-@media(max-width:600px){.brand{font-size:0;gap:0}header{padding:15px 0}nav{gap:20px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  :root {
+    --paper: #f6f4ee;
+    --ink: #202c2e;
+    --muted: #5b625f;
+    --accent: #816744;
+    --line: #202c2e2e;
+    --sans: Arial, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --jp-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.85 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-width {
+    width: min(calc(100% - clamp(36px, 10vw, 152px)), 1440px);
+    margin-inline: auto;
+  }
+
+  .site-header, .site-footer, .site-header nav, .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--line);
+    padding: 17px 0;
+    gap: 24px;
+  }
+
+  .site-header nav {
+    gap: clamp(21px, 4vw, 60px);
+    font-size: 13px;
+  }
+
+  .site-header nav a, .site-footer a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+    font: 600 18px/1.25 var(--serif);
+    letter-spacing: -.04em;
+    white-space: nowrap;
+  }
+
+  .brand img {
+    display: block;
+    object-fit: contain;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+  .inner {
+    width: min(90%,760px);
+    margin: 12vh auto;
+    min-height: 55vh;
+  }
+
+  .inner a { text-decoration: underline; }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 0;
+    gap: 16px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  ::selection {
+    background: #c2ab85;
+    color: #202c2e;
+  }
+
+  @media(max-width: 600px) {
+    .site-header { gap: 16px; padding: 10px 0; }
+    .site-header nav { gap: 18px; font-size: 12px; }
+    .brand { font-size: 15px; gap: 7px; }
+    .brand img { width: 33px; height: 24px; }
+  }
+
+  @media(max-width: 420px) {
+    .brand span { display: none; }
+    .site-header nav { gap: 20px; }
+    .site-footer { align-items: flex-start; font-size: 11px; }
+    .site-footer > span { padding: 12px 0; }
+    .site-footer a { white-space: nowrap; gap: 6px; }
+  }
+
+  @media(prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
 </style>

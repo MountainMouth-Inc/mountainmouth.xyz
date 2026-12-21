@@ -17,7 +17,7 @@ Node.js 22 と pnpm 10.11.1 を使用する。mise 利用時はリポジトリ�
 
 1. Pages の本番デプロイを維持したまま、Cloudflare で GitHub の `MountainMouth-Inc/mountainmouth.xyz` を Workers に接続する。既存の同名 Worker が別用途なら上書きしない。
 2. Worker 名は `mountainmouth-xyz`、本番ブランチは `main`、ルートはリポジトリ直下にする。ビルド環境は Node 22、pnpm 10.11.1 を確認。Pages 固有の変数やリダイレクトがあれば移行前に確認する。
-3. ビルドコマンドは `pnpm run build`、デプロイは `pnpm exec wrangler deploy`。プレビューを有効にする場合は `pnpm exec wrangler versions upload`。静的ファイルの場所は wrangler.jsonc の assets.directory に指定済み。
+3. ビルドコマンドは `pnpm run build`、デプロイは `pnpm exec wrangler deploy`。プレビューを有効にする場合は `pnpm exec wrangler preview`（wrangler.jsonc の previews 設定を使用）。静的ファイルの場所は wrangler.jsonc の assets.directory に指定済み。
 4. workers.dev でトップ、画像、存在しないパスの HTTP 404、/sitemap-index.xml、旧 /about/ と /posts/business/ の遷移先、/fuji.webpを確認する。canonical は本番ドメインを指す。
 
 ## 後日の独自ドメイン切り替え

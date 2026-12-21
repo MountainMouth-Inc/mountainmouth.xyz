@@ -1,100 +1,323 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
 ---
+
 <BaseLayout title="MountainMouth Inc." image="/fuji.webp">
-  <div class="vista">
-    <img class="fuji" src="/fuji.webp" width="2048" height="1152" fetchpriority="high" alt="雪を頂く富士山"/>
-    <div class="title">
-    <p class="label">Private Investment Company</p>
-    <h1>MountainMouth<span> Inc.</span></h1>
-    <p class="motto">Nullius in verba.</p>
+  <section class="hero page-width" aria-labelledby="hero-title">
+    <div class="hero-heading">
+      <p class="eyebrow">Private Investment Company</p>
+      <h1 id="hero-title">MountainMouth <em>Inc.</em></h1>
+      <div class="hero-details">
+        <p>自己資産の管理・長期投資</p>
+        <a href="#philosophy" class="explore">Philosophy <span aria-hidden="true">↘</span></a>
+      </div>
     </div>
-    <a href="#philosophy" aria-label="企業理念へ">↓</a>
-  </div>
-  <section id="philosophy">
-    <h2>Philosophy</h2>
-    <div><h3>自分の目で確かめる。</h3>
-      <p>「誰の言葉も鵜呑みにしない」。王立協会の標語、<i lang="la">Nullius in verba</i> を、私たちは投資の出発点にしています。</p>
-      <p>ソフトウェア開発では、仮説を立て、コードを書き、結果を確かめます。投資でも同じように、判断の根拠を記録し、時間をかけて検証します。</p>
+    <div class="landscape">
+      <img src="/fuji.webp" width="2048" height="1152" fetchpriority="high" alt="雪を頂く富士山"/>
     </div>
   </section>
-  <section id="company">
-    <h2>Company</h2>
-    <dl>
-      <dt>社名</dt><dd>MountainMouth Inc.</dd>
-      <dt>事業内容</dt><dd>自己資産の管理・長期投資</dd>
-      <dt>沿革</dt><dd>ソフトウェアの受託開発を経て、現在は自社の資産管理を中心に活動しています。</dd>
+
+  <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="page-width philosophy-grid">
+      <div class="philosophy-mark">
+        <h2 id="philosophy-title" class="eyebrow">Philosophy</h2>
+        <p class="motto" lang="la">Nullius<br/>in verba<span>.</span></p>
+        <img src="/ridge.svg" alt="" width="54" height="34" class="ridge"/>
+      </div>
+      <div class="philosophy-copy">
+        <h3>自分の目で確かめる。</h3>
+        <p>「誰の言葉も鵜呑みにしない」。王立協会の標語、<i lang="la">Nullius in verba</i> を、私たちは投資の出発点にしています。</p>
+        <p>ソフトウェア開発では、仮説を立て、コードを書き、結果を確かめます。投資でも同じように、判断の根拠を記録し、時間をかけて検証します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="company page-width" id="company" aria-labelledby="company-title">
+    <div class="company-heading">
+      <h2 id="company-title">Company</h2>
+      <p>会社概要</p>
+    </div>
+    <dl class="company-details">
+      <div>
+        <dt>社名</dt>
+        <dd>MountainMouth Inc.</dd>
+      </div>
+      <div>
+        <dt>事業内容</dt>
+        <dd>自己資産の管理・長期投資</dd>
+      </div>
+      <div>
+        <dt>沿革</dt>
+        <dd>ソフトウェアの受託開発を経て、現在は自社の資産管理を中心に活動しています。</dd>
+      </div>
     </dl>
   </section>
 </BaseLayout>
-<style>
 
-.vista {
-  position:relative;
-  height:100vh;
-  height:100svh;
-  min-height:480px;
-  overflow:hidden;
-  text-align:center;
-  background:#d9d9d9;
-}
-.fuji {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:52% 27%;
-  transform-origin:52% 42%;
-}
-@media(prefers-reduced-motion:no-preference) {
-  .fuji {animation: approach 24s ease-out both}
-  @keyframes approach {to {transform:scale(1.045)}}
-}
-.title {
-  position:absolute;
-  top:24%;
-  width:100%;
-  transform:translateY(-50%);
-}
-.label {font:clamp(9px,1.25svh,13px) Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin:0}
-h1,.motto,h2,h3{font-family:"Times New Roman","Noto Serif CJK JP",serif;font-weight:400}
-h1 {font-size:min(10.6vw,14svh);line-height:1;letter-spacing:-.072em;margin:1.6svh 0}
-h1 span {font-style:italic;font-size:.63em;letter-spacing:-.065em}
-.motto {font-size:clamp(18px,2.9svh,38px);font-style:italic;margin:0;line-height:1.18}
-.vista a {
-  position:absolute;
-  bottom:5%;
-  left:50%;
-  transform:translateX(-50%);
-  display:grid;
-  place-items:center;
-  width:46px;
-  height:46px;
-  border:1px solid #ffffffaa;
-  border-radius:50%;
-  color:white;
-  font-size:21px;
-  text-decoration:none;
-}
-.vista a:hover {background:#fff;color:#111}
-@media(max-width:730px) {
-  h1{font-size:12vw}
-  .motto{font-size:19px}
-}
-@media(max-height:610px) {
-  .title{top:27%}
-  h1{font-size:min(12vw,10svh);margin:6px 0}
-  .label{font-size:9px}
-}
-section{width:min(88%,1150px);margin:auto;display:grid;grid-template-columns:40% 1fr;padding:clamp(65px,9vw,150px) 0;gap:2em}
-section+section{border-top:1px solid #15151540}
-h2,h3,dl,dd{margin:0}
-h2{font-size:clamp(42px,5vw,76px);line-height:1;letter-spacing:-.06em}
-h3{font-size:clamp(25px,2.4vw,42px)}
-p,dd{line-height:2.15}
-dl{display:grid;grid-template-columns:6em 1fr;row-gap:25px}
-dt{font-size:14px;color:#555}
-@media(max-width:730px){section{display:block}h2{margin-bottom:40px}dl{grid-template-columns:5em 1fr}}
+<style>
+  .hero {
+    padding-top: clamp(42px, 5.4vw, 84px);
+    padding-bottom: clamp(50px, 7vw, 100px);
+  }
+
+  .hero-heading {
+    margin-bottom: clamp(22px, 3vw, 42px);
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font: 500 11px/1.5 var(--sans);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  h1, .motto, .company-heading h2 {
+    font-weight: 400;
+    font-family: var(--serif);
+    letter-spacing: -.062em;
+  }
+
+  h1 {
+    font-size: clamp(44px, 8.65vw, 142px);
+    line-height: 1.02;
+    margin: 18px 0 24px;
+    overflow-wrap: normal;
+  }
+
+  h1 em {
+    font-size: .67em;
+    white-space: nowrap;
+    letter-spacing: -.055em;
+  }
+
+  .hero-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding: 15px 0 0;
+  }
+
+  .hero-details p {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: .06em;
+    color: var(--muted);
+  }
+
+  .explore {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .explore span {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font: 17px/1 var(--sans);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+
+  .explore:hover span, .explore:focus-visible span {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .landscape {
+    position: relative;
+    height: clamp(300px, 36.5vw, 550px);
+    overflow: hidden;
+    background: #b9b7b0;
+  }
+
+  .landscape img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    transform-origin: 52% 55%;
+  }
+
+  .philosophy {
+    background: var(--ink);
+    color: var(--paper);
+    padding: clamp(72px, 9vw, 140px) 0;
+  }
+
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(44px, 8vw, 126px);
+    align-items: center;
+  }
+
+  .philosophy-mark {
+    position: relative;
+    border-top: 1px solid #cad4ce42;
+    padding-top: 22px;
+  }
+
+  .philosophy .eyebrow {
+    color: #c2ab85;
+  }
+
+  .motto {
+    margin: clamp(20px, 3.6vw, 54px) 0 38px;
+    font-size: clamp(65px, 9vw, 128px);
+    line-height: .9;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .motto span {
+    color: #c2ab85;
+  }
+
+  .ridge {
+    display: block;
+    filter: invert(1);
+    opacity: .7;
+    width: 45px;
+    height: auto;
+  }
+
+  .philosophy-copy h3 {
+    font-family: var(--jp-serif);
+    font-size: clamp(25px, 3vw, 40px);
+    font-weight: 500;
+    letter-spacing: .045em;
+    line-height: 1.6;
+    margin: 0 0 28px;
+  }
+
+  .philosophy-copy p {
+    color: #e0e0d9;
+    margin: 0;
+    font-size: 15px;
+    line-height: 2.25;
+  }
+
+  .philosophy-copy p + p {
+    margin-top: 20px;
+  }
+
+  .company {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(36px, 7vw, 110px);
+    padding-top: clamp(74px, 9vw, 140px);
+    padding-bottom: clamp(74px, 9vw, 140px);
+  }
+
+  .company-heading h2 {
+    font-size: clamp(52px, 6vw, 90px);
+    line-height: 1;
+    margin: 0 0 16px;
+  }
+
+  .company-heading p {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: .14em;
+    margin: 0;
+  }
+
+  .company-details {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .company-details > div {
+    display: grid;
+    grid-template-columns: minmax(70px, .32fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 18px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: .06em;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 2.05;
+    font-size: 15px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .landscape img {
+      animation: approach 24s ease-out both;
+    }
+
+    @keyframes approach {
+      to { transform: scale(1.035); }
+    }
+  }
+
+  @media (max-width: 780px) {
+    h1 {
+      font-size: clamp(40px, 9.9vw, 76px);
+      margin-top: 14px;
+      margin-bottom: 20px;
+    }
+
+    .landscape {
+      height: clamp(290px, 60vw, 480px);
+    }
+
+    .philosophy-grid, .company {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .motto {
+      font-size: clamp(64px, 13vw, 96px);
+      margin-bottom: 26px;
+    }
+
+    .philosophy-copy h3 {
+      margin-bottom: 18px;
+    }
+
+    .company-details > div {
+      padding: 19px 0;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .hero-details {
+      gap: 10px;
+    }
+
+    .hero-details p {
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .explore {
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .explore span {
+      width: 29px;
+      height: 29px;
+    }
+  }
 </style>
